@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- SCREEN 1: Consent Screen -->
+    <ScrollView
+        android:id="@+id/consentScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Remote Administration Consent"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingBottom="16dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="This device testing tool will access the following data types. All sensitive actions are permission-based and visible to you via Android's built-in privacy indicators."
+                android:textSize="14sp"
+                android:paddingBottom="16dp" />
+
+            <!-- Data Access List -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/consent_box_bg"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Data Types Accessed:"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:paddingBottom="8dp" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Battery Status"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Network Info (Type, IP Address)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SIM Card Info"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Device Sensors (Accelerometer, GPS, etc.)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Contacts List (with permission)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Call History (with permission)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SMS Messages (with permission)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Location Data (with permission)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Camera Photos &amp; Video (with permission)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Audio Recording (with permission)"
+                    android:enabled="false"
+                    android:checked="true" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Privacy & Permissions:"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:paddingTop="16dp"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Camera and microphone access display system privacy indicators\n• A persistent notification shows when a remote session is active\n• All dangerous permissions are requested separately at runtime\n• You can revoke permissions at any time in Settings"
+                android:textSize="12sp"
+                android:paddingBottom="16dp" />
+
+            <!-- Acknowledgment Checkbox -->
+            <CheckBox
+                android:id="@+id/consentCheckBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="I understand and agree to the above terms"
+                android:textSize="14sp"
+                android:paddingBottom="16dp" />
+
+            <Button
+                android:id="@+id/consentAgreeBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Agree and Continue"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- SCREEN 2: Configuration Screen -->
+    <LinearLayout
+        android:id="@+id/configView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Server Configuration"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp" />
+
+        <!-- Server Connection Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/section_bg"
+            android:padding="12dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Server Address"
+                android:textStyle="bold"
+                android:paddingBottom="4dp" />
+
+            <EditText
+                android:id="@+id/serverIpEditText"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:inputType="text"
+                android:hint="192.168.1.10"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:background="@drawable/edittext_bg"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Server Port"
+                android:textStyle="bold"
+                android:paddingBottom="4dp"
+                android:paddingTop="8dp" />
+
+            <EditText
+                android:id="@+id/serverPortEditText"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:inputType="number"
+                android:hint="9090"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:background="@drawable/edittext_bg" />
+
+        </LinearLayout>
+
+        <!-- Connection Status -->
+        <TextView
+            android:id="@+id/statusTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✗ Disconnected"
+            android:textSize="14sp"
+            android:textColor="#FF0000"
+            android:paddingBottom="12dp" />
+
+        <!-- Session Indicator -->
+        <ImageView
+            android:id="@+id/sessionIndicator"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:visibility="gone"
+            android:contentDescription="Session active"
+            android:paddingBottom="12dp" />
+
+        <!-- Connection Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="16dp">
+
+            <Button
+                android:id="@+id/connectBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Connect"
+                android:paddingEnd="8dp" />
+
+            <Button
+                android:id="@+id/disconnectBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Disconnect"
+                android:enabled="false"
+                android:paddingStart="8dp" />
+
+        </LinearLayout>
+
+        <!-- Permissions Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Permissions Status"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:paddingBottom="8dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <TableLayout
+                android:id="@+id/permissionTableLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stretchColumns="*" />
+
+        </ScrollView>
+
+        <Button
+            android:id="@+id/requestPermissionsBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Request All Permissions"
+            android:paddingTop="16dp" />
+
+    </LinearLayout>
+
+</FrameLayout>
